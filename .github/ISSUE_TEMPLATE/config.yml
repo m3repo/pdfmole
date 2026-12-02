@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Crash log, private PDF or anything private
+    url: mailto:mdView@outlook.de
+    about: A crash log carries paths and names from your machine, a PDF may carry private content — mail it instead of posting it.

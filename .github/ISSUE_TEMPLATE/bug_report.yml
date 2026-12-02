@@ -1,0 +1,50 @@
+name: Bug report
+description: Something in pdfScope behaves wrong, breaks or crashes
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing pdfScope. **Write in English or German — both are fine.**
+
+        Please do **not** paste a crash log (`pdfScope.crash.log`) into a public issue: it contains file paths and names from your machine. Mail it to `mdView@outlook.de` and just tick the box below. The same goes for PDF files with private content.
+  - type: input
+    id: version
+    attributes:
+      label: pdfScope version
+      description: "? → About, or right-click `pdfScope.exe` → Properties → Details."
+      placeholder: 0.7.0 Beta 1
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 24H2
+  - type: input
+    id: producer
+    attributes:
+      label: Where does the PDF come from?
+      description: The producer is shown on the overview page (Producer / Creator), e.g. "Adobe InDesign 19.0", "Microsoft Word", "a scanner".
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Select ...
+        3. ...
+  - type: checkboxes
+    id: attachments
+    attributes:
+      label: Files
+      options:
+        - label: The PDF holds nothing private — I attached it (as a ZIP) to this issue.
+        - label: pdfScope wrote a `pdfScope.crash.log` next to the EXE — I can mail it in.
