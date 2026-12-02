@@ -26,7 +26,7 @@ pdfScope is a structure browser for PDF files — not a PDF reader. It shows wha
 
 The ZIP holds `pdfScope.exe` (the window) and `pdfScope.com` (the command line). The empty `settings.yaml` next to them keeps all settings in that folder; delete it to store them in your profile instead.
 
-Requires Windows 10 or later.
+Requires 64-bit Windows 10 or later.
 
 ## Quick start
 
