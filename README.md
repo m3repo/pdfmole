@@ -34,6 +34,8 @@ Requires Windows 10 or later.
 2. Browse the tree on the left; the page on the right explains the selected node, the hex dump below shows its bytes.
 3. Press F8 for the page preview in its own window.
 
+The [manual](docs/manual.md) explains the rest — it is also built in (**? → Manual**, F1).
+
 ## Command line
 
 ```
