@@ -1,6 +1,6 @@
-# pdfScope manual
+# pdfMole manual
 
-pdfScope shows what a PDF file is made of. It is not a PDF reader: instead of the pages it shows the structure behind them — objects, dictionaries, streams, cross-reference tables, revisions, the page tree, fonts and images — each with the exact bytes in a hex dump. Use it to find out why a PDF is as large as it is, why it looks wrong in one viewer, what a producer really wrote into it, or simply to learn how PDF works: every page explains in a few words what you are looking at.
+pdfMole shows what a PDF file is made of. It is not a PDF reader: instead of the pages it shows the structure behind them — objects, dictionaries, streams, cross-reference tables, revisions, the page tree, fonts and images — each with the exact bytes in a hex dump. Use it to find out why a PDF is as large as it is, why it looks wrong in one viewer, what a producer really wrote into it, or simply to learn how PDF works: every page explains in a few words what you are looking at.
 
 **Key features**
 
@@ -35,11 +35,11 @@ This manual covers the main operation. It is deliberately short — most things 
 
 - **File → Open** (Ctrl+O) and pick a `.pdf` file, or
 - drag one onto the window, or
-- pass it on the command line: `pdfScope.exe C:\Work\Invoice.pdf`.
+- pass it on the command line: `pdfMole.exe C:\Work\Invoice.pdf`.
 
 Large files are read in the background; the window stays usable. From 4 MB on, the first page is shown while the rest is still being read. Recently opened files are listed in the **File** menu.
 
-If the file changes on disk while it is open, a bar above the page tells you so; **F5** reloads it. pdfScope never reloads by itself. When you open a file again, pdfScope returns to where you left it — the selected item, the expanded tree, the scroll positions.
+If the file changes on disk while it is open, a bar above the page tells you so; **F5** reloads it. pdfMole never reloads by itself. When you open a file again, pdfMole returns to where you left it — the selected item, the expanded tree, the scroll positions.
 
 ## The main window
 
@@ -97,7 +97,7 @@ Click the number of a line to highlight in the preview what that command (and th
 
 ## Page preview
 
-Pages, content streams and forms show a **Preview** above their details. pdfScope draws it itself from the content stream, so you see what the structure produces — not necessarily what every viewer shows. Below the image you find the number of elements and what could not be drawn exactly.
+Pages, content streams and forms show a **Preview** above their details. pdfMole draws it itself from the content stream, so you see what the structure produces — not necessarily what every viewer shows. Below the image you find the number of elements and what could not be drawn exactly.
 
 - **Click** an element in the preview: the footer names it, and the operator list jumps to the command that painted it.
 - **Double-click**: jumps to the object of that command (image, form, font) or shows its bytes in the hex dump.
@@ -125,7 +125,7 @@ The hex dump shows the bytes of the file. When you select something in the tree,
 
 **Ctrl+F** in the hex dump (or the magnifier in its header) opens the search bar. **F3** / **Shift+F3** go to the next / previous match.
 
-| You type | pdfScope searches for |
+| You type | pdfMole searches for |
 |---|---|
 | `FontFile2` | the text — as ANSI, UTF-8 and UTF-16 at the same time |
 | `"Adobe Systems"` | text with spaces: put it in quotes |
@@ -143,27 +143,27 @@ Text is found regardless of case. The **Sel** button limits the search to the by
 
 ## Attachments and e-invoices
 
-**Document → Attachments** lists embedded files (from `/EmbeddedFiles`, `/AF` and file attachment annotations). Each attachment shows its size, checksum and content; **Save attachment as…** writes it to disk — the only thing pdfScope ever writes.
+**Document → Attachments** lists embedded files (from `/EmbeddedFiles`, `/AF` and file attachment annotations). Each attachment shows its size, checksum and content; **Save attachment as…** writes it to disk — the only thing pdfMole ever writes.
 
 For a ZUGFeRD / Factur-X invoice the overview and the page of the XML attachment show the profile and check that the container is consistent (XMP declaration and the embedded XML file). The invoice itself is not validated.
 
 ## Encrypted and damaged files
 
-If a file is encrypted with a password, pdfScope asks for it (user or owner password). The password is kept in memory only and is reused when you reload the same file. Cancel shows the file still encrypted: the structure is visible, the stream contents are not.
+If a file is encrypted with a password, pdfMole asks for it (user or owner password). The password is kept in memory only and is reused when you reload the same file. Cancel shows the file still encrypted: the structure is visible, the stream contents are not.
 
-Damaged files are read as far as possible. If the cross-reference table is wrong, pdfScope rebuilds it from the objects in the file; the footer shows *index rebuilt* and *Findings* tells you what was wrong.
+Damaged files are read as far as possible. If the cross-reference table is wrong, pdfMole rebuilds it from the objects in the file; the footer shows *index rebuilt* and *Findings* tells you what was wrong.
 
 ## Command line
 
-`pdfScope.com` is the console companion of `pdfScope.exe`:
+`pdfMole.com` is the console companion of `pdfMole.exe`:
 
 | Call | Result |
 |---|---|
-| `pdfScope file.pdf [--goto <url>]` | opens the file in the window, optionally at a given place |
-| `pdfScope --json file.pdf` | a report as JSON: file, fonts, color, images (`--section` limits it) |
-| `pdfScope --json folder -r` | one report per file, also in subfolders |
-| `pdfScope --has cmyk,!icc folder -r` | lists the files that match all criteria (`!` negates) |
-| `pdfScope --help` | all options and criteria |
+| `pdfMole file.pdf [--goto <url>]` | opens the file in the window, optionally at a given place |
+| `pdfMole --json file.pdf` | a report as JSON: file, fonts, color, images (`--section` limits it) |
+| `pdfMole --json folder -r` | one report per file, also in subfolders |
+| `pdfMole --has cmyk,!icc folder -r` | lists the files that match all criteria (`!` negates) |
+| `pdfMole --help` | all options and criteria |
 
 Criteria for `--has` include font types (`type1`, `truetype`, `type3`, `type0`, `notembedded`), color (`cmyk`, `rgb`, `gray`, `lab`, `icc`, `indexed`, `spot`, `outputintent`), images (`jpeg`, `jpx`, `jbig2`, `ccitt`, `smask`) and the file (`encrypted`, `password`, `repaired`, `linearized`, `updated`, `pdf20`, `objstm`, `findings`). Encrypted files take `--password <pw>`.
 
@@ -188,7 +188,7 @@ Exit code: 0 ok / match, 1 no match, 2 file not readable, 3 wrong call.
 
 ## Limits
 
-- pdfScope only reads files. Apart from *Save attachment as…* and saved bytes or previews, it writes nothing, and it never changes a PDF.
+- pdfMole only reads files. Apart from *Save attachment as…* and saved bytes or previews, it writes nothing, and it never changes a PDF.
 - The preview is an aid for understanding the structure, not a reference renderer. What it does not draw exactly is listed below each preview.
 - Page numbers are physical positions (1, 2, 3 …), not the page labels a viewer may show.
 - Text in content streams is decoded through the font's ToUnicode map, otherwise as Windows-1252. Fonts without either show only character codes.

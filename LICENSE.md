@@ -1,17 +1,17 @@
-# pdfScope — Licensing
+# pdfMole — Licensing
 
 This repository holds two kinds of material, each under its own terms.
 
-1. **The program pdfScope (`pdfScope.exe` and `pdfScope.com`)** — free of charge, proprietary. Full text below under "A. Program License".
+1. **The program pdfMole (`pdfMole.exe` and `pdfMole.com`)** — free of charge, proprietary. Full text below under "A. Program License".
 2. **The documentation in this repository** (README, `docs/`) — [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Share and adapt it, including commercially, as long as you give appropriate credit to Martin Niedergesäß and indicate whether changes were made.
 
-The source code of pdfScope is not published and is not part of this repository.
+The source code of pdfMole is not published and is not part of this repository.
 
 © 2026 Martin Niedergesäß
 
 ---
 
-## A. Program License (`pdfScope.exe`, `pdfScope.com`)
+## A. Program License (`pdfMole.exe`, `pdfMole.com`)
 
 ### License
 
@@ -23,7 +23,7 @@ Modification, renaming, decompilation, reverse engineering, commercial exploitat
 
 ### Files of Others
 
-pdfScope only reads the files you open; it never changes them. If you open PDF files of others, you alone are responsible for complying with the applicable law and with the rights in their content, in particular copyright and data protection. pdfScope does not circumvent copy protection or other technical protection measures: encrypted files are only opened with the password you enter, and only to the extent that password grants access. The author accepts no liability for any use of the program that infringes the rights of third parties.
+pdfMole only reads the files you open; it never changes them. If you open PDF files of others, you alone are responsible for complying with the applicable law and with the rights in their content, in particular copyright and data protection. pdfMole does not circumvent copy protection or other technical protection measures: encrypted files are only opened with the password you enter, and only to the extent that password grants access. The author accepts no liability for any use of the program that infringes the rights of third parties.
 
 ### Beta Version
 
@@ -43,7 +43,7 @@ Mandatory statutory liability remains unaffected, in particular liability for in
 
 ---
 
-## B. Third-Party Components (contained in `pdfScope.exe`; `pdfScope.com` contains a subset)
+## B. Third-Party Components (contained in `pdfMole.exe`; `pdfMole.com` contains a subset)
 
 These components remain the property of their respective authors and are subject to their original licenses, which are reproduced or referenced below.
 

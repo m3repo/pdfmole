@@ -1,18 +1,18 @@
 name: Bug report
-description: Something in pdfScope behaves wrong, breaks or crashes
+description: Something in pdfMole behaves wrong, breaks or crashes
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for testing pdfScope. **Write in English or German — both are fine.**
+        Thanks for testing pdfMole. **Write in English or German — both are fine.**
 
-        Please do **not** paste a crash log (`pdfScope.crash.log`) into a public issue: it contains file paths and names from your machine. Mail it to `mdView@outlook.de` and just tick the box below. The same goes for PDF files with private content.
+        Please do **not** paste a crash log (`pdfMole.crash.log`) into a public issue: it contains file paths and names from your machine. Mail it to `mdView@outlook.de` and just tick the box below. The same goes for PDF files with private content.
   - type: input
     id: version
     attributes:
-      label: pdfScope version
-      description: "? → About, or right-click `pdfScope.exe` → Properties → Details."
+      label: pdfMole version
+      description: "? → About, or right-click `pdfMole.exe` → Properties → Details."
       placeholder: 0.7.0 Beta 1
     validations:
       required: true
@@ -47,4 +47,4 @@ body:
       label: Files
       options:
         - label: The PDF holds nothing private — I attached it (as a ZIP) to this issue.
-        - label: pdfScope wrote a `pdfScope.crash.log` next to the EXE — I can mail it in.
+        - label: pdfMole wrote a `pdfMole.crash.log` next to the EXE — I can mail it in.

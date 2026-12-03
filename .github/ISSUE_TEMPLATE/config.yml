@@ -4,5 +4,5 @@ contact_links:
     url: mailto:mdView@outlook.de
     about: A crash log carries paths and names from your machine, a PDF may carry private content — mail it instead of posting it.
   - name: Manual
-    url: https://github.com/m3repo/pdfscope/blob/master/docs/manual.md
+    url: https://github.com/m3repo/pdfmole/blob/master/docs/manual.md
     about: Opening a file, the tree, pages, the preview, the hex dump, reports, the command line.
