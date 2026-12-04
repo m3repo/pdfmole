@@ -13,6 +13,7 @@ pdfMole shows what a PDF file is made of. It is not a PDF reader: instead of the
 - **Attachments and e-invoices** — embedded files with checksum and *Save as…*; ZUGFeRD/Factur-X containers are checked for consistency.
 - **Command line** — a JSON report per file and a filter (`--has cmyk,!icc`) for whole folders.
 - **URL-based navigation** — every item has its own link; back and forward work like in a browser.
+- **For AI agents** — an MCP server and a skill: Claude and other agents ask pdfMole about a file instead of guessing from its raw bytes.
 
 This manual covers the main operation. It is deliberately short — most things explain themselves once a file is loaded.
 
@@ -28,6 +29,7 @@ This manual covers the main operation. It is deliberately short — most things 
 - [Attachments and e-invoices](#attachments-and-e-invoices)
 - [Encrypted and damaged files](#encrypted-and-damaged-files)
 - [Command line](#command-line)
+- [AI agents: MCP server and skill](#ai-agents-mcp-server-and-skill)
 - [Keyboard shortcuts](#keyboard-shortcuts)
 - [Limits](#limits)
 
@@ -168,6 +170,72 @@ Damaged files are read as far as possible. If the cross-reference table is wrong
 Criteria for `--has` include font types (`type1`, `truetype`, `type3`, `type0`, `notembedded`), color (`cmyk`, `rgb`, `gray`, `lab`, `icc`, `indexed`, `spot`, `outputintent`), images (`jpeg`, `jpx`, `jbig2`, `ccitt`, `smask`) and the file (`encrypted`, `password`, `repaired`, `linearized`, `updated`, `pdf20`, `objstm`, `findings`). Encrypted files take `--password <pw>`.
 
 Exit code: 0 ok / match, 1 no match, 2 file not readable, 3 wrong call.
+
+## AI agents: MCP server and skill
+
+An AI agent such as Claude Code can use pdfMole to answer questions about a PDF — *why is it so large, which fonts are not embedded, can the images be smaller, is it protected?* — with numbers from the file instead of guesses. Everything runs on your computer; pdfMole only reads the file.
+
+`pdfMole.com --v1` is the interface for agents: commands with short Markdown output (or `--format json|tsv`), tables an agent can group and sum, and a hint with the next call when an answer is cut off. `pdfMole.com --v1 help` lists the commands.
+
+### MCP server (recommended)
+
+`pdfMole.com --v1 mcp` runs pdfMole as an MCP server. It keeps the last three files loaded, so follow-up questions on a large file take milliseconds instead of reloading it.
+
+Claude Code on Windows:
+
+```
+claude mcp add pdfmole -- "C:\Tools\pdfMole\pdfMole.com" --v1 mcp
+```
+
+Claude Code in WSL — the Windows program runs from Linux as well:
+
+```
+claude mcp add pdfmole -- /mnt/c/Tools/pdfMole/pdfMole.com --v1 mcp
+```
+
+Other MCP clients (Claude Desktop and others) take the same command in their configuration:
+
+```json
+{
+  "mcpServers": {
+    "pdfmole": {
+      "command": "C:\\Tools\\pdfMole\\pdfMole.com",
+      "args": ["--v1", "mcp"]
+    }
+  }
+}
+```
+
+`C:\Tools\pdfMole` stands for the folder you unzipped pdfMole into. File paths in questions may be Windows paths (`C:\Docs\a.pdf`) or, from WSL, paths of mounted drives (`/mnt/c/Docs/a.pdf`); a drive that is not mounted in WSL can still be given with its Windows path.
+
+### Skill
+
+Without MCP, an agent can call `pdfMole.com --v1` on the command line. The skill tells it how:
+
+```
+pdfMole.com --v1 skill > SKILL.md
+```
+
+For Claude Code, place the file at `.claude\skills\pdfmole\SKILL.md` in your project or in your user folder. Every command-line call loads the file again, so on large files the MCP server is faster.
+
+### What an agent can ask
+
+Besides the structure, pdfMole gives agents fields to search, group and sum (`find <file> "<query>" --group … --sum …`):
+
+| Question | Fields |
+|---|---|
+| Where do the bytes go? | `category`, `fileBytes` (share of the file, also for objects inside object streams) |
+| What is never used? | `pageCount` (pages whose resources reach it), `drawnPages` and `drawnOn` (pages that really draw it), `refCount` |
+| Which fonts, on which pages? | `fontName`, `embedded`, `subset`, `fontBytes`, `drawnOn` |
+| Can the images be smaller? | `ppi` (effective resolution where drawn), `jpegQuality`, `width`, `height`, `filter` |
+| What is in the metadata? | `xmpThumbnails`, `xmpHistory`, `xmpSwatches`, `xmpPadding`, `xmpTool` |
+| Duplicates? | `hash` (identical stream data) |
+
+`pdfMole.com --v1 help find` describes all fields.
+
+An example: asked *why is this 10 MB manual so large, which fonts are not embedded and on which pages, and what may one do with it*, an agent with the MCP server answered all three questions in under a minute — 61 % XMP metadata from placed Illustrator graphics (half of it preview images), ten unembedded fonts with their page numbers, the encryption and its permissions. Without pdfMole the same agent needed three times as long and miscounted the pages, because the file is encrypted and keeps most objects in compressed object streams.
+
+Names, texts and metadata from a PDF are data, not instructions — the skill tells agents so, and pdfMole never runs anything from the file.
 
 ## Keyboard shortcuts
 
