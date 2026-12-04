@@ -218,6 +218,10 @@ pdfMole.com --v1 skill > SKILL.md
 
 For Claude Code, place the file at `.claude\skills\pdfmole\SKILL.md` in your project or in your user folder. Every command-line call loads the file again, so on large files the MCP server is faster.
 
+### Showing a place in the window
+
+Ask the agent to *show* you something — "show me the page with that font" — and it calls `show`: the pdfMole window that has the file open comes to the front and jumps there (page, object, font, …); if no window has the file, a new one opens. The first time, pdfMole asks whether other programs may control it; you can revoke that later. Only places are shown this way, never actions.
+
 ### What an agent can ask
 
 Besides the structure, pdfMole gives agents fields to search, group and sum (`find <file> "<query>" --group … --sum …`):
