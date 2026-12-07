@@ -1,6 +1,6 @@
 # pdfMole manual
 
-pdfMole shows what a PDF file is made of. It is not a PDF reader: instead of the pages it shows the structure behind them — objects, dictionaries, streams, cross-reference tables, revisions, the page tree, fonts and images — each with the exact bytes in a hex dump. Use it to find out why a PDF is as large as it is, why it looks wrong in one viewer, what a producer really wrote into it, or simply to learn how PDF works: every page explains in a few words what you are looking at.
+pdfMole shows what a PDF file is made of. It is not a PDF reader: its focus is the structure behind the pages — objects, dictionaries, streams, cross-reference tables, revisions, the page tree, fonts and images — each with the exact bytes in a hex dump. It does draw the pages too, but as a way into that structure: click anything in the preview to see the command and the objects behind it. Use it to find out why a PDF is as large as it is, why it looks wrong in one viewer, what a producer really wrote into it, or simply to learn how PDF works: every page explains in a few words what you are looking at.
 
 **Key features**
 
