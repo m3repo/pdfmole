@@ -67,7 +67,7 @@ Light and dark mode: the moon icon in the bar on the left.
 
 Below objects and pages you find their **entries** — dictionary keys and array items, nested as in the file. A reference is a leaf; its target is a link on the page.
 
-Each entry shows its size, and objects show what they are used as (for example *color space* or *font file*). Long arrays show their first 100 items in the tree; **View → Array items in tree** shows all or none (the page of the array always lists them). **Ctrl+F3** (or the magnifier above the tree) filters the tree by name. **Ctrl+Q** filters only the level of the focused entry (quick filter): the text matches from the beginning of the name; separate parts with spaces, and they must appear in that order. Start with a space to match anywhere in the name. Pressing **Ctrl+Q** again switches to the other mode, where the letters only have to appear in order.
+Each entry shows its size, and objects show what they are used as (for example *color space* or *font file*). Long arrays show their first 100 items in the tree; **View → Array items in tree** shows all or none (the page of the array always lists them). **Ctrl+F3** (or the magnifier above the tree) filters the tree by name. **Ctrl+Q** filters only the level of the focused entry (quick filter): the text matches from the beginning of the name; separate parts with spaces, and they must appear in that order. Start with a space to match anywhere in the name. Pressing **Ctrl+Q** again switches to the other mode, where the letters only have to appear in order. **Ctrl+G** (View → Go to object…) jumps straight to an object: type its number, optionally with the generation (`12`, `12 0` or `12 0 R`; without one, generation 0). If the current version has a different generation, pdfMole looks for an older version of that object in the file.
 
 **Views** — the star above the tree offers other ways to look at it, for example *Objects by size* or *Without entries*.
 
@@ -267,6 +267,7 @@ Names, texts and metadata from a PDF are data, not instructions — the skill te
 | Alt+← / Alt+→ | Back / forward |
 | Ctrl+F3 | Filter the tree |
 | Ctrl+Q | Filter the current tree level (again: switch mode) |
+| Ctrl+G | Go to an object by its number (and generation) |
 | Ctrl+F, F3, Shift+F3 | Search in the page or hex dump, next / previous match |
 | Ctrl+Plus, Ctrl+Minus, Ctrl+0 | Zoom |
 | Ctrl+Shift+1 / 2 / 3 | Layout: document and hex dump / document only / large hex dump |
