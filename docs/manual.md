@@ -148,7 +148,7 @@ The hex dump shows the bytes of the file. When you select something in the tree,
 | `hex:FFD8FF` or `hex:"25 50 44 46"` | exactly these bytes |
 | `1024` | this whole number as stored in memory |
 
-Text is found regardless of case. The **Sel** button limits the search to the bytes of the item selected in the tree. The search covers the bytes of the file as stored — text inside compressed streams is not found.
+Text is found regardless of case. The **Sel** button limits the search to the bytes of the item selected in the tree. Normally the search covers the bytes of the file as stored, so text inside compressed streams is not found. With **Deep** on, it also searches every stream unpacked (as far as its filters can be undone), together with the objects inside object streams. Matches are listed in file order; going to one opens its stream in the hex dump, and a stream opened that way closes again when you move on. A deep search unpacks all streams each time and can take a few seconds on large files — the footer shows the progress, and any key stops it. The setting is kept.
 
 ## Reports
 
