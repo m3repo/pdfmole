@@ -48,7 +48,7 @@ If the file changes on disk while it is open, a bar above the page tells you so;
 - **Left:** the structure tree.
 - **Right, top:** the page of the selected item.
 - **Right, bottom:** the hex dump of the file.
-- **Footer:** file name, number of objects and pages, errors and warnings, the byte under the mouse, and the load time (click it to copy the breakdown).
+- **Footer:** file name, number of objects and pages, errors and warnings, the byte under the mouse, and the load time with the memory used (click it to copy the breakdown per step).
 
 **Maximize an area:** double-click its title bar, or press **Ctrl+Shift+Space**. Click a collapsed title bar (or press Ctrl+Shift+Space again) to get the layout back. The **View** menu switches the layout (Ctrl+Shift+1/2/3: document and hex dump, document only, large hex dump).
 
@@ -67,7 +67,7 @@ Light and dark mode: the moon icon in the bar on the left.
 
 Below objects and pages you find their **entries** — dictionary keys and array items, nested as in the file. A reference is a leaf; its target is a link on the page.
 
-Each entry shows its size, and objects show what they are used as (for example *color space* or *font file*). **Ctrl+F3** (or the magnifier above the tree) filters the tree by name.
+Each entry shows its size, and objects show what they are used as (for example *color space* or *font file*). Long arrays show their first 100 items in the tree; **View → Array items in tree** shows all or none (the page of the array always lists them). **Ctrl+F3** (or the magnifier above the tree) filters the tree by name.
 
 **Views** — the star above the tree offers other ways to look at it, for example *Objects by size* or *Without entries*.
 
@@ -82,6 +82,7 @@ Selecting an item shows its page. After loading, the overview summarizes the who
 - A **stream** page shows its filters, lengths (with a finding if `/Length` is wrong) and decoded size. Images show a preview, text streams (XMP, CMaps) their first lines. *Unpacked in the hex dump* opens the decoded bytes.
 - A **page** page shows its boxes, resources, fonts, a preview, and *Why page n?* — the way through the page tree.
 - A **font** shows its type, encoding, embedding and ToUnicode; the font program shows its tables, a ToUnicode stream its mappings. *Document → Fonts* summarizes all of them.
+- Embedded fonts and Type 3 fonts show their **glyphs** on sheets: the character code at the top of each cell, the Unicode value at the bottom, the glyph on its baseline and its advance width as a blue line. Only codes that have a glyph are listed.
 - Indexed color spaces show their **palette** as color swatches.
 
 Common to all pages:
@@ -107,6 +108,19 @@ Pages, content streams and forms show a **Preview** above their details. pdfMole
 - Right-click the preview to **save** or **copy** it as SVG.
 
 **View → Page preview window** (F8, or the icon in the bar on the left) opens the preview in its own window. It follows the selection, has a column of page thumbnails on the left, and its **Page** menu goes to the previous, next, first, last or any page. **View → Paint order** adds a slider that draws the page only up to element *n* — a good way to see how a page is built up.
+
+The window has four **modes** (View menu):
+
+| Mode | Keys | Shows |
+|---|---|---|
+| **Pages** | Ctrl+1 | the pages of the file |
+| **Fonts** | Ctrl+2 | the glyph sheets, one entry per font program; **View → Glyph grid** chooses 10 × 20, 8 × 12, 6 × 8 or 3 × 4 glyphs per sheet, or one glyph per sheet |
+| **Streams** | Ctrl+3 | every content-like stream: page contents, forms, annotation appearances, tiling pattern cells, Type 3 glyph procedures — each kind can be filtered |
+| **Images** | Ctrl+4 | image XObjects, inline images, soft masks and stencil masks, each mask once; a chip in the footer jumps from an image to its mask |
+
+The **Go** menu steps through the entries of the current mode: PgUp / PgDn, Home / End, Ctrl+G for a number. The thumbnail column follows the mode.
+
+**View → Previews in pages** sets the size of the previews on the pages of the main window: full size, small, or off (only a link to the window) — useful for files with very large pages.
 
 The preview is drawn with Direct2D; **View → Preview with Direct2D** switches to the SVG path for comparison.
 
@@ -248,6 +262,8 @@ Names, texts and metadata from a PDF are data, not instructions — the skill te
 | Ctrl+O | Open a PDF file |
 | F5 | Reload |
 | F8 | Page preview window on / off |
+| Ctrl+1 … Ctrl+4 | Preview window: pages, fonts, streams, images |
+| PgUp / PgDn, Home / End | Preview window: previous / next, first / last entry |
 | Alt+← / Alt+→ | Back / forward |
 | Ctrl+F3 | Filter the tree |
 | Ctrl+F, F3, Shift+F3 | Search in the page or hex dump, next / previous match |
@@ -256,7 +272,7 @@ Names, texts and metadata from a PDF are data, not instructions — the skill te
 | Ctrl+Shift+Space | Maximize the active pane (or double-click its title bar) |
 | F6 / Shift+F6 | Next / previous pane |
 | Ctrl+P, Ctrl+F2 | Print, print preview of the current page |
-| Ctrl+G | Go to offset (hex window) |
+| Ctrl+G | Go to offset (hex window), go to entry (preview window) |
 
 ## Limits
 
