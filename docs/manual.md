@@ -156,6 +156,7 @@ Text is found regardless of case. The **Sel** button limits the search to the by
 |---|---|
 | **Findings** | what does not fit the specification: wrong stream lengths, broken references, a cross-reference table that had to be rebuilt, unexpected bytes — as errors, warnings and notes, each linked to its place |
 | **Sizes** | the bytes by category (page content, images, fonts, forms, object streams, metadata …) as a chart, and the largest objects |
+| **Images** | every image, largest first: type (JPEG with estimated quality, JPEG 2000, JBIG2, CCITT, Flate …), pixels, color space, packed and unpacked size, how often the pages draw it (0 = never), the pages, the largest size on a page in mm and the resolution there in ppi — with a note when an image is never drawn, coarse in print (below 150 ppi) or larger than print needs (above 450 ppi) |
 
 ## Attachments and e-invoices
 
@@ -179,9 +180,12 @@ Damaged files are read as far as possible. If the cross-reference table is wrong
 | `pdfMole --json file.pdf` | a report as JSON: file, fonts, color, images (`--section` limits it) |
 | `pdfMole --json folder -r` | one report per file, also in subfolders |
 | `pdfMole --has cmyk,!icc folder -r` | lists the files that match all criteria (`!` negates) |
+| `pdfMole --xref "12 0" folder -r` | finds an object in many files fast, reading only the cross-reference tables (see below) |
 | `pdfMole --help` | all options and criteria |
 
 Criteria for `--has` include font types (`type1`, `truetype`, `type3`, `type0`, `notembedded`), color (`cmyk`, `rgb`, `gray`, `lab`, `icc`, `indexed`, `spot`, `outputintent`), images (`jpeg`, `jpx`, `jbig2`, `ccitt`, `smask`) and the file (`encrypted`, `password`, `repaired`, `linearized`, `updated`, `pdf20`, `objstm`, `findings`). Encrypted files take `--password <pw>`.
+
+`--xref` looks for an object number — `12` (any generation), `12 1`, `12 0 R` — or for `gen>0` (objects with a generation above 0). It reads only the cross-reference tables of every revision, so it takes a few milliseconds per file, and lists every matching entry as a tab-separated line, older revisions included (`--out file.tsv` writes it to a file). For each entry it checks what is really at the offset the table names: `ok`, `mismatch` (another object is there), `missing` (no object there), `objstm` (inside an object stream) or `free` (deleted). If the chain of cross-reference tables is broken, the file gets an `xref-broken` line, because matches may then be missing. Mismatches and broken chains are also reported as warnings.
 
 Exit code: 0 ok / match, 1 no match, 2 file not readable, 3 wrong call.
 
