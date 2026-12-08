@@ -2,7 +2,7 @@
 
 **See what a PDF file is made of.**
 
-<!-- Screenshot or GIF to follow (only own or freely licensed PDFs) -->
+![pdfMole: the structure tree, the page of an object with an explanation for every key, and its bytes highlighted in the hex dump of the file](docs/img/pdfmole-objects.png)
 
 pdfMole is a structure browser for PDF files — not a PDF reader. It shows what is inside a file: objects, dictionaries, streams, the cross-reference table, incremental updates, the page tree, fonts and images. Every element comes with its bytes, highlighted in a hex dump of the actual file. A page preview leads back from what you see on the page to the content-stream command that drew it.
 
@@ -15,10 +15,11 @@ pdfMole is a structure browser for PDF files — not a PDF reader. It shows what
 - **Streams** — filter chain, lengths and decoded size; content streams as a list of operators with the text they set; fonts with their SFNT tables and `cmap`; ToUnicode maps; colour palettes; XMP and other text streams.
 - **Hex dump of the real file** — select a node and its bytes are highlighted; click a byte to see which object it belongs to. Text parts are shown as text, binary parts as hex. Compressed streams can be unpacked in place.
 - **Page preview** — pages, form XObjects and annotations, drawn with Direct2D. Click into the preview to jump to the operator that drew it; switch layers on and off; step through the paint order.
-- **Findings** — wrong `/Length`, broken xref, missing ToUnicode where it matters, and other problems a reader silently repairs.
+- **Reports** — *Findings*: wrong `/Length`, broken xref, missing ToUnicode where it matters, and other problems a reader silently repairs. *Sizes*: where the bytes go. *Images*: every image with its type, packed and unpacked size, how often it is drawn and its effective resolution on the page.
+- **Search** — in the hex dump (text, numbers, bytes; optionally inside unpacked streams), filter the tree or one level of it, jump to an object by its number (Ctrl+G).
 - **Encrypted files** — opens files protected with a user password (up to AES-256).
 - **Attachments and e-invoices** — embedded files with checksum; ZUGFeRD / Factur-X containers are checked for consistency (the invoice data itself is not validated).
-- **Command line** — `pdfMole.com` writes a JSON report or lists the files that match given criteria.
+- **Command line** — `pdfMole.com` writes a JSON report, lists the files that match given criteria, or finds objects across many files through their cross-reference tables.
 
 ## Download
 
@@ -41,6 +42,7 @@ The [manual](docs/manual.md) explains the rest — it is also built in (**? → 
 ```
 pdfMole.com --json file.pdf                      report as JSON
 pdfMole.com --has type3,!icc -r C:\Archive       list PDFs with Type 3 fonts and without ICC colour
+pdfMole.com --xref "gen>0" -r C:\Archive         objects with a generation above 0, checked in every file
 pdfMole.com file.pdf                             open the file in the window
 ```
 

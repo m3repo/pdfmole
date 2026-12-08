@@ -13,7 +13,7 @@ body:
     attributes:
       label: pdfMole version
       description: "? → About, or right-click `pdfMole.exe` → Properties → Details."
-      placeholder: 0.7.0 Beta 1
+      placeholder: 0.8.0 Beta 1
     validations:
       required: true
   - type: input
