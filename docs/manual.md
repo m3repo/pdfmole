@@ -195,6 +195,12 @@ An AI agent such as Claude Code can use pdfMole to answer questions about a PDF 
 
 `pdfMole.com --v1` is the interface for agents: commands with short Markdown output (or `--format json|tsv`), tables an agent can group and sum, and a hint with the next call when an answer is cut off. `pdfMole.com --v1 help` lists the commands.
 
+### Claude Desktop: install the extension
+
+Each release also comes with `pdfMole-<version>.mcpb`, a package for Claude Desktop. In Claude Desktop open *Settings → Desktop app*, choose *Manage* next to *Extensions*, then *Advanced settings → Install Extension…* and pick the file. (In older versions: *Settings → Extensions → Advanced settings*.) Nothing else to set up — the package holds `pdfMole.com`, `pdfMole.exe` and an empty `settings.yaml`, so this copy of pdfMole is portable and keeps its settings in the extension folder. An extension installed from a file does not update itself: install the new `.mcpb` for a new version.
+
+pdfMole is also listed in the official [MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.m3repo/pdfmole`.
+
 ### MCP server (recommended)
 
 `pdfMole.com --v1 mcp` runs pdfMole as an MCP server. It keeps the last three files loaded, so follow-up questions on a large file take milliseconds instead of reloading it.
@@ -238,7 +244,7 @@ For Claude Code, place the file at `.claude\skills\pdfmole\SKILL.md` in your pro
 
 ### Showing a place in the window
 
-Ask the agent to *show* you something — "show me the page with that font" — and it calls `show`: the pdfMole window that has the file open comes to the front and jumps there (page, object, font, …); if no window has the file, a new one opens. The first time, pdfMole asks whether other programs may control it; you can revoke that later. Only places are shown this way, never actions.
+Ask the agent to *show* you something and it calls `show`: the pdfMole window that has the file open comes to the front; if no window has the file, a new one opens. A page, an image, a font or a single glyph — "show me page 12", "show me the largest font" — appears drawn in the preview window; asked *where* something is — "where is that font used?" — pdfMole jumps to the place in the structure tree (page, object, font, …). The first time, pdfMole asks whether other programs may control it; you can revoke that later. Only places are shown this way, never actions.
 
 ### What an agent can ask
 

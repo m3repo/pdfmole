@@ -29,6 +29,8 @@ The ZIP holds `pdfMole.exe` (the window) and `pdfMole.com` (the command line). T
 
 Requires 64-bit Windows 10 or later.
 
+**Claude Desktop:** `pdfMole-<version>.mcpb` from the same release installs pdfMole as an extension — ask Claude about a PDF, and say "show me page 12" to see it in the pdfMole window. See [AI agents](docs/manual.md#ai-agents-mcp-server-and-skill).
+
 ## Quick start
 
 1. Start `pdfMole.exe` and open a PDF (**File → Open**, Ctrl+O), or drag it onto the window.
