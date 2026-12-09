@@ -55,6 +55,10 @@ pdfMole.com file.pdf                             open the file in the window
 - **Not a full viewer.** The preview is meant to explain the structure. Some things are not drawn yet: JBIG2 images (shown as a placeholder), mesh and function-based shadings.
 - If the file changes on disk while it is open, pdfMole offers to reload it (F5) — it never reloads silently.
 
+## Support pdfMole
+
+If pdfMole is useful to you, a ⭐ **star** on this repository or a mention to a colleague helps a lot — that is how others find it. Thank you!
+
 ## License
 
 Free to use; redistribution of the unmodified program is allowed. See [LICENSE.md](LICENSE.md); third-party components are listed there as well. The source code of pdfMole is not published.
