@@ -234,13 +234,17 @@ Other MCP clients (Claude Desktop and others) take the same command in their con
 
 ### Skill
 
-Without MCP, an agent can call `pdfMole.com --v1` on the command line. The skill tells it how:
+Without MCP, an agent can call `pdfMole.com --v1` on the command line. The skill tells it how.
+
+For **Claude Code**, choose *File → Set up skill for Claude Code…* in pdfMole. It writes the skill with the full path to `pdfMole.com` on your computer, so Claude finds pdfMole even if its folder is not on the `PATH`. *Yes* puts it into your user folder (`%USERPROFILE%\.claude\skills\pdfmole\SKILL.md`, valid in every project); *No* lets you pick another place, e.g. `.claude\skills\pdfmole\SKILL.md` in one project. If you move pdfMole to another folder, set the skill up again.
+
+For other agents, or without the full path:
 
 ```
 pdfMole.com --v1 skill > SKILL.md
 ```
 
-For Claude Code, place the file at `.claude\skills\pdfmole\SKILL.md` in your project or in your user folder. Every command-line call loads the file again, so on large files the MCP server is faster.
+Every command-line call loads the file again, so on large files the MCP server is faster. Skills in the Claude app (chat) run in the cloud and cannot reach a program on your computer — use the extension or MCP server there.
 
 ### Showing a place in the window
 
