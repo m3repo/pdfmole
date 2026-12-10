@@ -27,7 +27,7 @@ pdfMole is a structure browser for PDF files — not a PDF reader. It shows what
 
 The ZIP holds `pdfMole.exe` (the window) and `pdfMole.com` (the command line). The empty `settings.yaml` next to them keeps all settings in that folder; delete it to store them in your profile instead.
 
-Requires 64-bit Windows 10 or later.
+Requires 64-bit Windows 10 or later. More about pdfMole, with screenshots: [smart-software-tools.com/pdfmole](https://smart-software-tools.com/pdfmole/).
 
 **Claude Desktop:** `pdfMole-<version>.mcpb` from the same release installs pdfMole as an extension — ask Claude about a PDF, and say "show me page 12" to see it in the pdfMole window. See [AI agents](docs/manual.md#ai-agents-mcp-server-and-skill).
 
@@ -37,7 +37,7 @@ Requires 64-bit Windows 10 or later.
 2. Browse the tree on the left; the page on the right explains the selected node, the hex dump below shows its bytes.
 3. Press F8 for the page preview in its own window.
 
-The [manual](docs/manual.md) explains the rest — it is also built in (**? → Manual**, F1).
+The [manual](docs/manual.md) explains the rest — it is also built in (**? → Manual**, F1) and [online on the website](https://smart-software-tools.com/pdfmole/manual/).
 
 ## Command line
 
@@ -60,6 +60,10 @@ pdfMole.com file.pdf                             open the file in the window
 ## Support pdfMole
 
 If pdfMole is useful to you, a ⭐ **star** on this repository or a mention to a colleague helps a lot — that is how others find it. Thank you!
+
+## More tools
+
+pdfMole is one of the [Smart Software Tools](https://smart-software-tools.com/) — the website lists the other tools by the same author, such as binMole.
 
 ## License
 
