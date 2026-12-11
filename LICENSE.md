@@ -13,6 +13,7 @@ The source code of pdfMole is not published and is not part of this repository.
 
 ## A. Program License (`pdfMole.exe`, `pdfMole.com`)
 
+<!-- general:begin: generated from m3/licences/_general.*.md by makelicence, do not edit by hand -->
 ### License
 
 This program may be used free of charge.
@@ -21,11 +22,9 @@ Redistribution of the unmodified program is permitted, provided that all accompa
 
 Modification, renaming, decompilation, reverse engineering, commercial exploitation, or incorporation into other products is not permitted without the express consent of the author, to the extent legally permissible.
 
-### Files of Others
-
-pdfMole only reads the files you open; it never changes them. If you open PDF files of others, you alone are responsible for complying with the applicable law and with the rights in their content, in particular copyright and data protection. pdfMole does not circumvent copy protection or other technical protection measures: encrypted files are only opened with the password you enter, and only to the extent that password grants access. The author accepts no liability for any use of the program that infringes the rights of third parties.
-
 ### Beta Version
+
+*Additionally for preview (beta) versions; the program shows this section only in such versions.*
 
 This program is a preview (beta) version intended for testing and evaluation. Features may be incomplete, subject to change, or removed without notice; malfunctions cannot be ruled out. The following notes on warranty and liability apply to this preview version in particular.
 
@@ -37,15 +36,34 @@ No warranty is made that the program is free of defects, complete, permanently a
 
 Appropriate backups should be made before using the program with important or production data.
 
-To the extent permitted by law, the author shall not be liable for any damage arising directly or indirectly from the use of, or the inability to use, this program. This applies in particular to loss of data, business interruption, loss of profit, or other consequential damage.
+To the extent permitted by law, the author shall not be liable for any damage arising directly or indirectly from the use of, or the inability to use, this program.
+This applies in particular to loss of data, business interruption, loss of profit, or other consequential damage.
 
 Mandatory statutory liability remains unaffected, in particular liability for intent and gross negligence as well as for damage resulting from injury to life, body, or health.
+<!-- general:end -->
+
+### Files of Others
+
+pdfMole only reads the files you open; it never changes them. If you open PDF files of others, you alone are responsible for complying with the applicable law and with the rights in their content, in particular copyright and data protection. pdfMole does not circumvent copy protection or other technical protection measures: encrypted files are only opened with the password you enter, and only to the extent that password grants access. The author accepts no liability for any use of the program that infringes the rights of third parties.
 
 ---
 
 ## B. Third-Party Components (contained in `pdfMole.exe`; `pdfMole.com` contains a subset)
 
 These components remain the property of their respective authors and are subject to their original licenses, which are reproduced or referenced below.
+
+<!-- third-party:begin: generated from m3/licences by makelicence, do not edit by hand -->
+| | Component | Licence |
+|---|---|---|
+| 1 | Bootstrap Icons | MIT License |
+| 2 | Virtual TreeView | Mozilla Public License 1.1 |
+| 3 | Image32 / Clipper2 | Boost Software License 1.0 |
+| 4 | Independent JPEG Group (libjpeg) | Independent JPEG Group licence |
+| 5 | zlib | zlib licence |
+| 6 | jpx-pascal (JPEG 2000 decoder) / pdf.js | Apache License 2.0 |
+| 7 | Adobe Glyph List | BSD 3-Clause licence (Adobe) |
+
+As intended by the licensors, their licence terms are reproduced below in the original wording.
 
 ### 1. Bootstrap Icons
 
@@ -81,7 +99,7 @@ Compression library by Jean-loup Gailly and Mark Adler (https://zlib.net), conta
 
 ### 6. jpx-pascal (JPEG 2000 decoder) / pdf.js
 
-JPEG 2000 decoder jpx-pascal, Copyright 2026 Martin Niedergesäß, licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0). Parts of it are derived from pdf.js (https://github.com/mozilla/pdf.js, file `src/core/jpx.js`), Copyright 2012 Mozilla Foundation, licensed under the Apache License, Version 2.0; the code was translated to Object Pascal and modified.
+JPEG 2000 decoder jpx-pascal (used to show images in PDF files), Copyright 2026 Martin Niedergesäß, licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0). Parts of it are derived from pdf.js (https://github.com/mozilla/pdf.js, file `src/core/jpx.js`), Copyright 2012 Mozilla Foundation, licensed under the Apache License, Version 2.0; the code was translated to Object Pascal and modified.
 
 NOTICE:
 
@@ -320,3 +338,4 @@ Neither the name of Adobe nor the names of its contributors may be used to endor
 
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
+<!-- third-party:end -->
