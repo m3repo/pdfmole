@@ -54,7 +54,7 @@ pdfMole.com file.pdf                             open the file in the window
 
 - **Read-only.** pdfMole never changes a PDF. The only thing it writes is an attachment you explicitly save.
 - **Offline.** pdfMole does not import a single networking DLL — no telemetry, no update checks. Every release is checked against a baseline of its imports before it is signed.
-- **Not a full viewer.** The preview is meant to explain the structure. Some things are not drawn yet: JBIG2 images (shown as a placeholder), mesh and function-based shadings.
+- **Not a full viewer.** The preview is meant to explain the structure. Some things are not drawn yet: mesh and function-based shadings, and JBIG2 images in the rarely used Huffman, MMR or halftone coding — those show as a placeholder that names the reason.
 - If the file changes on disk while it is open, pdfMole offers to reload it (F5) — it never reloads silently.
 
 ## Support pdfMole
