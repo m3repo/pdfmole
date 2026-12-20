@@ -176,7 +176,7 @@ Beschädigte Dateien werden so weit wie möglich gelesen. Ist die Querverweistab
 
 | Aufruf | Ergebnis |
 |---|---|
-| `pdfMole file.pdf [--goto <url>]` | öffnet die Datei im Fenster, wahlweise an einer bestimmten Stelle |
+| `pdfMole file.pdf [--goto <url>]` | öffnet die Datei im Fenster, wahlweise an einer bestimmten Stelle: `page?n=3`, `obj?n=12`, `fonts`, `findings` … (**Link kopieren** im Baum liefert die Adresse jeder Stelle; setzen Sie sie in Anführungszeichen, sie kann `&` enthalten) |
 | `pdfMole --json file.pdf` | ein Bericht als JSON: Datei, Schriften, Farbe, Bilder (`--section` schränkt ihn ein) |
 | `pdfMole --json folder -r` | ein Bericht je Datei, auch in Unterordnern |
 | `pdfMole --has cmyk,!icc folder -r` | nennt die Dateien, auf die alle Kriterien zutreffen (`!` verneint) |

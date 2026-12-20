@@ -176,7 +176,7 @@ Damaged files are read as far as possible. If the cross-reference table is wrong
 
 | Call | Result |
 |---|---|
-| `pdfMole file.pdf [--goto <url>]` | opens the file in the window, optionally at a given place |
+| `pdfMole file.pdf [--goto <url>]` | opens the file in the window, optionally at a given place: `page?n=3`, `obj?n=12`, `fonts`, `findings` … (**Copy link** in the tree gives the address of any place; put it in quotes, it may contain `&`) |
 | `pdfMole --json file.pdf` | a report as JSON: file, fonts, color, images (`--section` limits it) |
 | `pdfMole --json folder -r` | one report per file, also in subfolders |
 | `pdfMole --has cmyk,!icc folder -r` | lists the files that match all criteria (`!` negates) |
