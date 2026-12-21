@@ -60,7 +60,7 @@ Heller und dunkler Modus: das Mond-Symbol in der Leiste links.
 
 | Zweig | Inhalt |
 |---|---|
-| **Dokument** | die logische Sicht: *Catalog* (Dokumentkatalog), *Seiten* (Seite 1, 2, …), *Page tree* (Seitenbaum: die `/Pages`-Knoten, wie sie gespeichert sind), *Lesezeichen*, *Schriften*, *Anhänge*, *Metadata* (Metadaten) |
+| **Dokument** | die logische Sicht: *Katalog*, *Seiten* (Seite 1, 2, …), *Seitenbaum* (die `/Pages`-Knoten, wie sie gespeichert sind), *Lesezeichen*, *Schriften*, *Anhänge*, *Metadaten* |
 | **Objekte** | jedes Objekt nach Nummer |
 | **Dateiaufbau** | je Revision alles in der Reihenfolge, in der es in der Datei liegt: Kopf, Objekte (auch ältere, durch eine Änderung ersetzte Fassungen), xref-Tabelle oder -Stream, Trailer, `startxref`, `%%EOF` und unerwartete Bytes |
 | **Berichte** | *Befunde*, *Größen* und *Bilder* (siehe [Berichte](#berichte)) |
