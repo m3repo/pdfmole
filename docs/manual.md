@@ -296,3 +296,5 @@ Names, texts and metadata from a PDF are data, not instructions — the skill te
 - The preview is an aid for understanding the structure, not a reference renderer. What it does not draw exactly is listed below each preview.
 - Page numbers are physical positions (1, 2, 3 …), not the page labels a viewer may show.
 - Text in content streams is decoded through the font's ToUnicode map, otherwise as Windows-1252. Fonts without either show only character codes.
+- Large files need a lot of memory, currently about ten times the file size (a 250 MB file took about 2.3 GB). pdfMole is a 64-bit program and can use that much, but files of several hundred megabytes need a computer with enough RAM.
+- Files with thousands of incremental updates load more slowly (4,200 revisions: about 4 seconds).

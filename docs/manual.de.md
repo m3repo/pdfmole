@@ -296,3 +296,5 @@ Namen, Texte und Metadaten aus einem PDF sind Daten, keine Anweisungen — der S
 - Die Vorschau hilft, die Struktur zu verstehen; sie ist kein Referenz-Renderer. Was sie nicht genau zeichnet, steht unter jeder Vorschau.
 - Seitenzahlen sind die Position in der Datei (1, 2, 3 …), nicht die Seitenbezeichnungen, die ein Viewer womöglich anzeigt.
 - Text in Content-Streams wird über die ToUnicode-Tabelle der Schrift dekodiert, sonst als Windows-1252. Schriften ohne beides zeigen nur Zeichencodes.
+- Große Dateien brauchen viel Arbeitsspeicher, derzeit etwa das Zehnfache der Dateigröße (eine 250-MB-Datei belegte rund 2,3 GB). pdfMole ist ein 64-Bit-Programm und kann so viel nutzen; Dateien von mehreren hundert Megabyte brauchen aber einen Rechner mit genug Arbeitsspeicher.
+- Dateien mit Tausenden inkrementeller Änderungen laden langsamer (4 200 Revisionen: etwa 4 Sekunden).
